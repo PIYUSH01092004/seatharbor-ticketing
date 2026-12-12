@@ -1,0 +1,62 @@
+name: SeatHarbor CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: seatharbor
+          POSTGRES_PASSWORD: seatharbor_test_password
+          POSTGRES_DB: seatharbor_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgresql://seatharbor:seatharbor_test_password@localhost:5432/seatharbor_test?schema=public
+      TEST_DATABASE_URL: postgresql://seatharbor:seatharbor_test_password@localhost:5432/seatharbor_test?schema=public
+      JWT_SECRET: ci-test-jwt-secret-key-with-at-least-32-chars
+      JWT_ISSUER: seatharbor-api
+      JWT_AUDIENCE: seatharbor-web
+      JWT_EXPIRES_IN: 1h
+      CORS_ORIGIN: http://localhost:5173
+      ENABLE_SWAGGER: 'true'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - run: npm ci
+
+      - run: npm run build --workspace=@seatharbor/shared
+      - run: npm run prisma:generate
+      - run: npm run db:migrate:deploy
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run test:unit
+      - run: npm run test:integration
+      - run: npm run test:concurrency
+      - run: npm run build
+
+      - name: Install Playwright Browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright E2E
+        run: npm run test:e2e
