@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#231B1B"/>
+  <path d="M160 440V220C160 110 270 55 400 55C530 55 640 110 640 220V440" fill="#322625" stroke="#D6C7B2" stroke-opacity="0.3" stroke-width="1.5"/>
+  <path d="M235 440V235C235 152 308 106 400 106C492 106 565 152 565 235V440" fill="#41312F" stroke="#E7D8C3" stroke-opacity="0.25" stroke-width="1"/>
+  <circle cx="400" cy="220" r="64" fill="#E7D8C3" fill-opacity="0.16"/>
+  <circle cx="400" cy="220" r="24" fill="#F5EFE6" fill-opacity="0.88"/>
+  <rect x="130" y="420" width="540" height="10" rx="5" fill="#D6C7B2" fill-opacity="0.3"/>
+  <text x="48" y="466" fill="#D6C7B2" font-family="Georgia, serif" font-size="16" letter-spacing="3">REPERTORY STAGE</text>
+</svg>

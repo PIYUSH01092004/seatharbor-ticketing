@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#F3F2EE"/>
+  <rect x="64" y="64" width="672" height="372" rx="20" fill="#FFFFFF" stroke="#E5E4DF" stroke-width="1.5"/>
+  <rect x="108" y="112" width="210" height="16" rx="8" fill="#1D4ED8" fill-opacity="0.18"/>
+  <rect x="108" y="146" width="380" height="24" rx="6" fill="#111318" fill-opacity="0.86"/>
+  <rect x="108" y="184" width="290" height="14" rx="7" fill="#5C626E" fill-opacity="0.35"/>
+  <path d="M108 250H692M108 302H692M108 354H692" stroke="#E5E4DF" stroke-width="1"/>
+  <rect x="530" y="110" width="162" height="112" rx="14" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <circle cx="611" cy="166" r="28" fill="#1D4ED8" fill-opacity="0.88"/>
+  <circle cx="611" cy="166" r="10" fill="#FFFFFF"/>
+  <text x="108" y="402" fill="#5C626E" font-family="Georgia, serif" font-size="16" letter-spacing="3">ENGINEERING SUMMIT</text>
+</svg>

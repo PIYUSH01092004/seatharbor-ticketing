@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#181B22"/>
+  <circle cx="400" cy="230" r="190" fill="#1E293B"/>
+  <circle cx="400" cy="230" r="145" stroke="#93C5FD" stroke-opacity="0.28" stroke-width="1.5"/>
+  <circle cx="400" cy="230" r="98" stroke="#E2E8F0" stroke-opacity="0.22" stroke-width="1"/>
+  <path d="M120 390C210 315 305 290 400 290C495 290 590 315 680 390" stroke="#93C5FD" stroke-opacity="0.4" stroke-width="2"/>
+  <path d="M160 420C240 355 320 332 400 332C480 332 560 355 640 420" stroke="#E2E8F0" stroke-opacity="0.25" stroke-width="1.5"/>
+  <path d="M290 190V270M330 155V295M370 130V310M410 140V305M450 168V285M490 198V260" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round" stroke-opacity="0.85"/>
+  <text x="48" y="454" fill="#94A3B8" font-family="Georgia, serif" font-size="16" letter-spacing="3">ACOUSTIC SERIES</text>
+</svg>

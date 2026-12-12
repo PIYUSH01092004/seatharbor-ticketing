@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#111827"/>
+  <path d="M80 390C190 250 320 185 470 185C580 185 675 220 750 285" stroke="#3B82F6" stroke-width="5" stroke-linecap="round"/>
+  <path d="M80 420C195 288 325 224 470 224C578 224 670 256 750 318" stroke="#93C5FD" stroke-opacity="0.55" stroke-width="2"/>
+  <path d="M80 448C200 324 330 264 470 264C574 264 666 292 750 350" stroke="#E5E7EB" stroke-opacity="0.25" stroke-width="1.5"/>
+  <circle cx="568" cy="196" r="46" stroke="#60A5FA" stroke-opacity="0.5" stroke-width="2"/>
+  <circle cx="568" cy="196" r="14" fill="#60A5FA"/>
+  <text x="48" y="458" fill="#CBD5E1" font-family="Georgia, serif" font-size="16" letter-spacing="3">CHAMPIONSHIP CIRCUIT</text>
+</svg>

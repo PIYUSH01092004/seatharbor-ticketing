@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#EFF6FF"/>
+  <rect x="64" y="64" width="672" height="372" rx="20" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.5"/>
+  <rect x="108" y="108" width="240" height="160" rx="14" fill="#F3F2EE" stroke="#E5E4DF"/>
+  <rect x="132" y="136" width="120" height="16" rx="8" fill="#1D4ED8"/>
+  <rect x="132" y="166" width="180" height="12" rx="6" fill="#4B515D" fill-opacity="0.45"/>
+  <rect x="132" y="190" width="150" height="12" rx="6" fill="#4B515D" fill-opacity="0.3"/>
+  <rect x="132" y="222" width="84" height="24" rx="12" fill="#111318"/>
+  <circle cx="536" cy="188" r="78" fill="#DBEAFE"/>
+  <rect x="492" y="144" width="88" height="88" rx="18" fill="#1D4ED8" fill-opacity="0.9"/>
+  <path d="M518 188L532 202L556 174" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M108 320H692M108 360H540" stroke="#E5E4DF" stroke-width="1.5"/>
+  <text x="108" y="406" fill="#4B515D" font-family="Georgia, serif" font-size="16" letter-spacing="3">ACCESSIBILITY &amp; DESIGN FORUM</text>
+</svg>

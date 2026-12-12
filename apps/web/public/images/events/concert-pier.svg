@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#F4EFEA"/>
+  <circle cx="585" cy="160" r="78" fill="#F59E0B" fill-opacity="0.22"/>
+  <circle cx="585" cy="160" r="42" fill="#D97706" fill-opacity="0.5"/>
+  <path d="M0 320C160 280 280 340 440 312C600 284 700 320 800 296V500H0V320Z" fill="#1E293B" fill-opacity="0.88"/>
+  <path d="M0 365C180 340 320 385 500 355C650 330 730 355 800 345V500H0V365Z" fill="#0F172A"/>
+  <text x="48" y="458" fill="#CBD5E1" font-family="Georgia, serif" font-size="16" letter-spacing="3">WATERFRONT ACOUSTIC</text>
+</svg>
