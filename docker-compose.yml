@@ -39,7 +39,7 @@ services:
       ENABLE_SWAGGER: 'false'
     ports:
       - '127.0.0.1:3000:3000'
-    command: sh -c "npx prisma migrate deploy --config apps/api/prisma.config.ts && node apps/api/dist/main.js"
+    command: ['node', 'apps/api/dist/start.js']
 
   web:
     build:
