@@ -1,0 +1,14 @@
+node_modules
+**/node_modules
+**/dist
+.env
+.env.*
+!.env.example
+.postgres-data
+.postgres-test-data
+.swc-cache
+playwright-report
+test-results
+screenshots
+*.log
+.git

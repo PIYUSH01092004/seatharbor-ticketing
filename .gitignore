@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build & compilation artifacts
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Environment & secrets (only .env.example may be committed)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local PostgreSQL data & logs
+.postgres-data/
+.postgres-test-data/
+.swc-cache/
+*.log
+npm-debug.log*
+
+# Playwright & test artifacts
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Submission bundle (created locally, never committed)
+*.bundle
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp
+*.swo
+
+# Optional: uncomment only if your build runs `npm run prisma:generate`
+# apps/api/src/generated/prisma/

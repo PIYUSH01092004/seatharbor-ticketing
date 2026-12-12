@@ -1,0 +1,6 @@
+apps/api/src/generated
+**/dist
+node_modules
+.postgres-*
+playwright-report
+test-results
