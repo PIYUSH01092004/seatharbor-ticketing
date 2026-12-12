@@ -248,12 +248,10 @@ Full free-tier trade-offs are documented in [docs/DEPLOYMENT.md](docs/DEPLOYMENT
 1. **PostgreSQL Database (Neon Recommended):** Render's free PostgreSQL tier **expires after 30 days**. Create a free PostgreSQL database on [Neon](https://neon.tech) *(or use Render DB only for temporary demos)* and copy its `DATABASE_URL`.
 2. **Backend Web Service (`apps/api`):**
    - **Runtime:** Docker (`apps/api/Dockerfile`, build context `.`)
-   - **Docker Command Override (runs SQL migrations cleanly before boot):**
-     ```sh
-     sh -c "npx prisma migrate deploy --config apps/api/prisma.config.ts && node apps/api/dist/main.js"
-     ```
+   - **Docker Command:** Leave **blank** — `apps/api/Dockerfile` boots `node apps/api/dist/start.js`, which runs `prisma migrate deploy` natively before starting NestJS (no fragile shell command override needed, compatible with Render Free Tier where pre-deploy commands and interactive shells are disabled).
+   - **Health Check Path:** `/api/health`
    - **Env Vars:** `NODE_ENV=production`, `DATABASE_URL=<postgres url>`, `JWT_SECRET=<32+ char secret>`, `JWT_ISSUER=seatharbor-api`, `JWT_AUDIENCE=seatharbor-web`, `CORS_ORIGIN=https://<your-web>.onrender.com`, `TRUST_PROXY=true`, `ENABLE_SWAGGER=false`. *(Do not override `PORT` — Render injects `PORT` dynamically.)*
-   - *(Optional one-time demo seed on empty DB)*: run `ALLOW_PROD_SEED=true node apps/api/dist/seed.js` via Render Shell.
+   - *(Optional one-time demo seed on an empty Neon DB from your local terminal)*: run `$env:DATABASE_URL="<your-neon-url>"; npm run db:seed` cleanly once in PowerShell.
 3. **Frontend Static Site (`apps/web`):**
    - **Build Command:** `npm ci && npm run build --workspace=@seatharbor/shared && npm run build --workspace=@seatharbor/web`
    - **Publish Directory:** `apps/web/dist`
@@ -282,14 +280,14 @@ Full free-tier trade-offs are documented in [docs/DEPLOYMENT.md](docs/DEPLOYMENT
 
 ## Automated Verification & Concurrency Proofs
 
-All automated checks run end-to-end against real PostgreSQL `17.12` and Chromium (`46/46` tests passing, `0` failed, `0` skipped — see [reports/TEST_REPORT.md](reports/TEST_REPORT.md)):
+All automated checks run end-to-end against real PostgreSQL `17.12` and Chromium (`48/48` tests passing, `0` failed, `0` skipped — see [reports/TEST_REPORT.md](reports/TEST_REPORT.md)):
 
 | Suite | Command | Latest Observed Result |
 |---|---|---|
 | Format Check | `npm run format:check` | **PASS** (Prettier verified) |
 | Typecheck | `npm run typecheck` | **PASS** (`shared`, `api`, `web` strict TS) |
 | Lint | `npm run lint` | **PASS** (`0` errors, `0` warnings incl. React Compiler hooks & `jsx-a11y`) |
-| Unit Tests | `npm run test:unit` | **32/32 PASS** (`@seatharbor/shared`: `8/8`, `@seatharbor/api`: `20/20`, `@seatharbor/web`: `4/4`) |
+| Unit Tests | `npm run test:unit` | **34/34 PASS** (`@seatharbor/shared`: `8/8`, `@seatharbor/api`: `22/22`, `@seatharbor/web`: `4/4`) |
 | Real-PG Integration | `npm run test:integration` | **6/6 PASS** across 2 files, verified `3/3` consecutive runs (`54.11s`, `46.83s`, `48.90s`) |
 | Real-PG Concurrency | `npm run test:concurrency` | **6/6 PASS** (`34.83s` covering `10` contention races) |
 | Full Build | `npm run build` | **PASS** (`shared`, `api` + `dist/seed.js`, Vite `2423` modules in `1.30s`) |
@@ -354,7 +352,7 @@ npm run test:e2e
 - React UI pages, Tailwind styling, bespoke category vector illustrations (`apps/web/public/images/events/*.svg`), and Playwright + `axe-core` E2E suite.
 
 ### How Generated Work Was Verified
-- Every generated module was verified against real toolchain execution rather than assumed correct: TypeScript (`npm run typecheck`), ESLint incl. React Compiler hooks rules (`npm run lint`), Prettier (`npm run format:check`), unit tests (`32/32`), real PostgreSQL integration tests (`6/6` across 2 files verified `3/3` back-to-back), real PostgreSQL concurrency tests (`6/6`), Vite production builds, live headless Chromium E2E runs (`2/2`), `axe-core` accessibility scans, and visual inspection of all 9 desktop/mobile PNG screenshots.
+- Every generated module was verified against real toolchain execution rather than assumed correct: TypeScript (`npm run typecheck`), ESLint incl. React Compiler hooks rules (`npm run lint`), Prettier (`npm run format:check`), unit tests (`34/34`), real PostgreSQL integration tests (`6/6` across 2 files verified `3/3` back-to-back), real PostgreSQL concurrency tests (`6/6`), Vite production builds (`dist/start.js`, `dist/seed.js`, Web bundle), live headless Chromium E2E runs (`2/2`), `axe-core` accessibility scans, and visual inspection of all 9 desktop/mobile PNG screenshots.
 
 ### What Was Manually Reviewed or Modified (And Remediated via Independent Audits)
 Independent auditing exposed concrete defects in initial drafts that were explicitly fixed and regression-tested:

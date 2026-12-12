@@ -12,16 +12,16 @@
 |---|---|---:|---:|---:|---:|---|
 | `npm run prisma:generate` | Prisma 7 client generation (`postgres`) | — | — | — | `138ms` generate | **PASS** |
 | `npm run format:check` | Prettier code style check | — | — | — | ~2s | **PASS** |
-| `npm run build` | Compiled `@seatharbor/shared`, `apps/api` (incl. `dist/seed.js`), `apps/web` (`2423` modules) | — | — | — | `1.30s` Vite | **PASS** |
+| `npm run build` | Compiled `@seatharbor/shared`, `apps/api` (incl. `dist/start.js` & `dist/seed.js`), `apps/web` (`2423` modules) | — | — | — | `1.87s` Vite | **PASS** |
 | `npm run typecheck` | Strict TS (`shared`, `api`, `web`) | — | — | — | ~8s | **PASS** |
 | `npm run lint` | ESLint (`@eslint/js`, `jsx-a11y`, `react-hooks`) | — | — | — | ~4s | **PASS** |
-| `npm run test:unit` (`@seatharbor/shared`) | Domain, money, CSV, lifecycle, schemas (`packages/shared/test/shared.spec.ts`) | 8 | 0 | 0 | `1.09s` | **PASS** |
-| `npm run test:unit` (`@seatharbor/api`) | Auth, Events, Bookings, Idempotency, SavedEvents, Audit/Search (`apps/api/test/unit/*.spec.ts`) | 20 | 0 | 0 | `4.33s` | **PASS** |
-| `npm run test:unit` (`@seatharbor/web`) | React component SSR & a11y markup (`apps/web/test/components.spec.tsx`) | 4 | 0 | 0 | `1.01s` | **PASS** |
+| `npm run test:unit` (`@seatharbor/shared`) | Domain, money, CSV, lifecycle, schemas (`packages/shared/test/shared.spec.ts`) | 8 | 0 | 0 | `644ms` | **PASS** |
+| `npm run test:unit` (`@seatharbor/api`) | Auth, Events, Bookings, Idempotency, SavedEvents, Audit/Search, Startup Runner (`apps/api/test/unit/*.spec.ts`) | 22 | 0 | 0 | `2.79s` | **PASS** |
+| `npm run test:unit` (`@seatharbor/web`) | React component SSR & a11y markup (`apps/web/test/components.spec.tsx`) | 4 | 0 | 0 | `1.02s` | **PASS** |
 | `npm run test:integration` | Full Nest HTTP + real PostgreSQL API, adversarial security & rate-limit specs across 2 files (`api.integration.spec.ts`, `auth-throttle.integration.spec.ts`), verified **3/3 consecutive runs** | 6 | 0 | 0 | `54.11s` / `46.83s` / `48.90s` | **PASS (3/3)** |
 | `npm run test:concurrency` | Real PostgreSQL multi-request lock, race & idempotency proofs (`booking-concurrency.spec.ts`) | 6 | 0 | 0 | `34.83s` | **PASS** |
 | `npm run test:e2e` | Chromium browser customer + admin + `axe-core` + screenshots (`e2e/seatharbor.spec.ts`) | 2 | 0 | 0 | `19.9s` | **PASS** |
-| **Total Automated Test Cases** | **All Unit, Integration, Concurrency & E2E Suites** | **46** | **0** | **0** | **1m 46s + 4m 09s (incl. 3x integration + DB reset)** | **ALL PASS** |
+| **Total Automated Test Cases** | **All Unit, Integration, Concurrency & E2E Suites** | **48** | **0** | **0** | **Full suite green** | **ALL PASS** |
 
 > **Stability Investigation Note (`EVAL-HIGH-01`):** During an earlier single-worker pre-remediation Part E check, `api.integration.spec.ts` experienced an intermittent Windows Vitest worker abort (`exit code 3221226505`) while tearing down a second simultaneous inline `AppModule` instance in test #5. Splitting rate-limit verification cleanly into [`apps/api/test/integration/auth-throttle.integration.spec.ts`](file:///C:/Users/Piyush%20Gupta/Desktop/incubyte%20project/apps/api/test/integration/auth-throttle.integration.spec.ts) and invoking Prisma CLI directly via `process.execPath` resolved the issue completely, verified across **3/3 consecutive clean runs (`6/6` tests each)**.
 > **Statement/Branch Coverage Note:** `@vitest/coverage-v8` is not installed in the dependency lockfile, so synthetic statement coverage percentages are **not** fabricated. Functional verification spans every mandatory assessment rule plus all 15 Part B2 adversarial scenarios across real PostgreSQL and browser E2E execution.  
