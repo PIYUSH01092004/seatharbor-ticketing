@@ -4,6 +4,7 @@ import net from 'node:net';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { startLocalPostgres, stopLocalPostgres } from './pg-helper.mjs';
+import { resetE2eDatabase } from './e2e-db-reset.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -117,6 +118,8 @@ async function main() {
       [prismaCli, 'migrate', 'deploy', '--config', 'prisma.config.ts'],
       { cwd: apiDir, env: sharedEnv, stdio: 'inherit' },
     );
+
+    await resetE2eDatabase(databaseUrl);
 
     execFileSync(process.execPath, [tsxCli, 'prisma/seed.ts'], {
       cwd: apiDir,

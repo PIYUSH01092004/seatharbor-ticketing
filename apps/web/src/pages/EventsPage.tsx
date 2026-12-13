@@ -48,10 +48,7 @@ export function EventsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [bookingEvent, setBookingEvent] = useState<EventItem | null>(null);
   const navKey = `${location.key}|${searchParams.toString()}`;
-  const [drafts, setDrafts] = useState<{ key: string; values: Partial<Record<DraftKey, string>> }>({
-    key: '',
-    values: {},
-  });
+  const [drafts, setDrafts] = useState<Partial<Record<DraftKey, string>>>({});
   const [optimisticBool, setOptimisticBool] = useState<{
     key: string;
     onlyAvailable?: boolean;
@@ -61,15 +58,18 @@ export function EventsPage() {
   const draftValuesRef = useRef<Partial<Record<DraftKey, string>>>({});
 
   useEffect(() => {
-    if (debounceTimerRef.current !== undefined) {
-      window.clearTimeout(debounceTimerRef.current);
-      debounceTimerRef.current = undefined;
-    }
-    draftValuesRef.current = {};
-  }, [navKey]);
-
-  useEffect(() => {
+    const handleDiscoverReset = () => {
+      if (debounceTimerRef.current !== undefined) {
+        window.clearTimeout(debounceTimerRef.current);
+        debounceTimerRef.current = undefined;
+      }
+      draftValuesRef.current = {};
+      setDrafts({});
+      setOptimisticBool({ key: '' });
+    };
+    window.addEventListener('seatharbor:reset-discover', handleDiscoverReset);
     return () => {
+      window.removeEventListener('seatharbor:reset-discover', handleDiscoverReset);
       if (debounceTimerRef.current !== undefined) {
         window.clearTimeout(debounceTimerRef.current);
       }
@@ -94,11 +94,10 @@ export function EventsPage() {
     [searchParams],
   );
 
-  const activeDrafts = drafts.key === navKey ? drafts.values : {};
-  const qInput = activeDrafts.q ?? filters.q;
-  const venueInput = activeDrafts.venue ?? filters.venue;
-  const minPriceInput = activeDrafts.minPrice ?? filters.minPrice;
-  const maxPriceInput = activeDrafts.maxPrice ?? filters.maxPrice;
+  const qInput = drafts.q ?? filters.q;
+  const venueInput = drafts.venue ?? filters.venue;
+  const minPriceInput = drafts.minPrice ?? filters.minPrice;
+  const maxPriceInput = drafts.maxPrice ?? filters.maxPrice;
   const onlyAvailableChecked =
     (optimisticBool.key === navKey ? optimisticBool.onlyAvailable : undefined) ??
     filters.onlyAvailable;
@@ -106,9 +105,9 @@ export function EventsPage() {
     (optimisticBool.key === navKey ? optimisticBool.includePast : undefined) ?? filters.includePast;
 
   const updateDebouncedField = (key: DraftKey, value: string) => {
-    const merged = { ...(drafts.key === navKey ? draftValuesRef.current : {}), [key]: value };
+    const merged = { ...draftValuesRef.current, [key]: value };
     draftValuesRef.current = merged;
-    setDrafts({ key: navKey, values: merged });
+    setDrafts(merged);
 
     if (debounceTimerRef.current !== undefined) {
       window.clearTimeout(debounceTimerRef.current);
@@ -116,7 +115,7 @@ export function EventsPage() {
     debounceTimerRef.current = window.setTimeout(() => {
       const pending = draftValuesRef.current;
       draftValuesRef.current = {};
-      setDrafts({ key: '', values: {} });
+      setDrafts({});
       setSearchParams(
         (prevParams) => {
           const next = new URLSearchParams(prevParams);
@@ -226,8 +225,8 @@ export function EventsPage() {
       debounceTimerRef.current = undefined;
     }
     draftValuesRef.current = {};
-    setDrafts({ key: '', values: {} });
-    setOptimisticBool({ key: navKey });
+    setDrafts({});
+    setOptimisticBool({ key: '' });
     setSearchParams(new URLSearchParams(), { flushSync: true });
   };
 

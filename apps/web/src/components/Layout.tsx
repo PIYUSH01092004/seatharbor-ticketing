@@ -52,7 +52,11 @@ export function AppLayout({ children }: { children: ReactNode }) {
             </p>
           </div>
           <div className="flex flex-wrap gap-6 text-xs text-[#5C626E]">
-            <Link to="/events" className="hover:text-[#111318]">
+            <Link
+              to="/events"
+              onClick={() => window.dispatchEvent(new Event('seatharbor:reset-discover'))}
+              className="hover:text-[#111318]"
+            >
               Upcoming Events
             </Link>
             <Link to="/bookings" className="hover:text-[#111318]">

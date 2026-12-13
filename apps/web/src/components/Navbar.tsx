@@ -47,7 +47,11 @@ export function Navbar() {
         </Link>
 
         <nav aria-label="Main navigation" className="hidden items-center gap-1 md:flex">
-          <NavLink to="/events" className={navLinkClass}>
+          <NavLink
+            to="/events"
+            className={navLinkClass}
+            onClick={() => window.dispatchEvent(new Event('seatharbor:reset-discover'))}
+          >
             <Compass className="h-4 w-4" aria-hidden="true" />
             Discover
           </NavLink>
@@ -123,7 +127,14 @@ export function Navbar() {
           className="border-t border-[#E5E4DF] bg-white px-4 py-4 md:hidden"
         >
           <div className="flex flex-col gap-1.5">
-            <NavLink to="/events" className={navLinkClass} onClick={() => setMobileOpen(false)}>
+            <NavLink
+              to="/events"
+              className={navLinkClass}
+              onClick={() => {
+                setMobileOpen(false);
+                window.dispatchEvent(new Event('seatharbor:reset-discover'));
+              }}
+            >
               Discover Events
             </NavLink>
             {user && (
