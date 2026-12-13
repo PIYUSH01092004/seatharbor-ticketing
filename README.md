@@ -280,18 +280,18 @@ Full free-tier trade-offs are documented in [docs/DEPLOYMENT.md](docs/DEPLOYMENT
 
 ## Automated Verification & Concurrency Proofs
 
-All automated checks run end-to-end against real PostgreSQL `17.12` and Chromium (`48/48` tests passing, `0` failed, `0` skipped — see [reports/TEST_REPORT.md](reports/TEST_REPORT.md)):
+All automated checks run end-to-end against real PostgreSQL `17.12` and Chromium (`50/50` tests passing, `0` failed, `0` skipped — see [reports/TEST_REPORT.md](reports/TEST_REPORT.md)):
 
 | Suite | Command | Latest Observed Result |
 |---|---|---|
 | Format Check | `npm run format:check` | **PASS** (Prettier verified) |
 | Typecheck | `npm run typecheck` | **PASS** (`shared`, `api`, `web` strict TS) |
 | Lint | `npm run lint` | **PASS** (`0` errors, `0` warnings incl. React Compiler hooks & `jsx-a11y`) |
-| Unit Tests | `npm run test:unit` | **34/34 PASS** (`@seatharbor/shared`: `8/8`, `@seatharbor/api`: `22/22`, `@seatharbor/web`: `4/4`) |
+| Unit Tests | `npm run test:unit` | **36/36 PASS** (`@seatharbor/shared`: `8/8`, `@seatharbor/api`: `24/24`, `@seatharbor/web`: `4/4`) |
 | Real-PG Integration | `npm run test:integration` | **6/6 PASS** across 2 files, verified `3/3` consecutive runs (`54.11s`, `46.83s`, `48.90s`) |
-| Real-PG Concurrency | `npm run test:concurrency` | **6/6 PASS** (`34.83s` covering `10` contention races) |
-| Full Build | `npm run build` | **PASS** (`shared`, `api` + `dist/seed.js`, Vite `2423` modules in `1.30s`) |
-| Playwright E2E + `axe-core` | `npm run test:e2e` | **2/2 PASS** (`19.9s`, `0` critical/serious accessibility violations, `9` screenshots) |
+| Real-PG Concurrency | `npm run test:concurrency` | **6/6 PASS** (covering `10` contention races) |
+| Full Build | `npm run build` | **PASS** (`shared`, `api` + `dist/start.js` + `dist/seed.js`, Vite `2423` modules in `659ms`) |
+| Playwright E2E + `axe-core` | `npm run test:e2e` | **2/2 PASS** (`17.4s` incl. shared-DB post-concurrency reset, `0` critical/serious accessibility violations, `9` screenshots) |
 
 ```powershell
 # PowerShell: cache SWC native bindings locally inside restricted environments
@@ -352,7 +352,7 @@ npm run test:e2e
 - React UI pages, Tailwind styling, bespoke category vector illustrations (`apps/web/public/images/events/*.svg`), and Playwright + `axe-core` E2E suite.
 
 ### How Generated Work Was Verified
-- Every generated module was verified against real toolchain execution rather than assumed correct: TypeScript (`npm run typecheck`), ESLint incl. React Compiler hooks rules (`npm run lint`), Prettier (`npm run format:check`), unit tests (`34/34`), real PostgreSQL integration tests (`6/6` across 2 files verified `3/3` back-to-back), real PostgreSQL concurrency tests (`6/6`), Vite production builds (`dist/start.js`, `dist/seed.js`, Web bundle), live headless Chromium E2E runs (`2/2`), `axe-core` accessibility scans, and visual inspection of all 9 desktop/mobile PNG screenshots.
+- Every generated module was verified against real toolchain execution rather than assumed correct: TypeScript (`npm run typecheck`), ESLint incl. React Compiler hooks rules (`npm run lint`), Prettier (`npm run format:check`), unit tests (`36/36`), real PostgreSQL integration tests (`6/6` across 2 files verified `3/3` back-to-back), real PostgreSQL concurrency tests (`6/6`), Vite production builds (`dist/start.js`, `dist/seed.js`, Web bundle), live headless Chromium E2E runs (`2/2`), `axe-core` accessibility scans, and visual inspection of all 9 desktop/mobile PNG screenshots.
 
 ### What Was Manually Reviewed or Modified (And Remediated via Independent Audits)
 Independent auditing exposed concrete defects in initial drafts that were explicitly fixed and regression-tested:
